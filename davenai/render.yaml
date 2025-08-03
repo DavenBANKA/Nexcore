@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: davenai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn davenai.wsgi:application
+    plan: free

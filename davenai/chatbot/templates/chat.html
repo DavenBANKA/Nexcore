@@ -1,0 +1,765 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexCore AI Chat - Une IA conversationnelle avancée pour répondre à vos questions.">
+    <title>NexCore Chat</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-dark.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007bff'%3E%3Cpath d='M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .chat-bubble.user {
+            margin-left: auto;
+            max-width: 60%;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 15px 15px 0 15px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            animation: slideInRight 0.3s ease-in-out;
+        }
+        .chat-bubble.bot {
+            margin-right: auto;
+            max-width: 60%;
+            background-color: #e5e7eb;
+            color: #1f2937;
+            border-radius: 15px 15px 15px 0;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            animation: slideInLeft 0.3s ease-in-out;
+        }
+        .timestamp {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .welcome-message {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .scroll-to-bottom {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .scroll-to-bottom.visible {
+            opacity: 1;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #fee2e2;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .message-actions {
+            display: none;
+            position: absolute;
+            right: 10px;
+            top: 10px;
+        }
+        .chat-bubble:hover .message-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .message-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .message-actions button:hover {
+            color: #3b82f6;
+        }
+        .code-container {
+            position: relative;
+            margin-top: 10px;
+            background: #1f2937;
+            border-radius: 8px;
+            overflow: hidden;
+            font-family: 'Fira Code', monospace;
+        }
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #374151;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+            color: #d1d5db;
+        }
+        .code-language {
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .copy-code-btn {
+            background: #4b5563;
+            color: #f3f4f6;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-code-btn:hover {
+            background: #6b7280;
+        }
+        pre {
+            margin: 0;
+            padding: 12px;
+            overflow-x: auto;
+        }
+        code {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .response-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .response-actions button {
+            background: #4b5563;
+            color: #f3f4f6;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .response-actions button:hover {
+            background: #6b7280;
+        }
+        .sidebar-button {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .sidebar-button:hover {
+            transform: translateX(4px);
+        }
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #ffffff;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+        }
+        .confirmation-content {
+            background: #ffffff dark:bg-gray-800;
+            padding: 24px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    {% csrf_token %}
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <span class="text-sm font-medium">Chargement...</span>
+    </div>
+    <div class="confirmation-modal" id="confirmation-modal">
+        <div class="confirmation-content bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+            <h3 class="text-lg font-semibold mb-4" id="confirmation-title"></h3>
+            <p class="text-sm mb-6" id="confirmation-message"></p>
+            <div class="flex justify-end gap-4">
+                <button class="px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-gray-100 rounded hover:bg-gray-400 dark:hover:bg-gray-500" onclick="closeConfirmation()">Annuler</button>
+                <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" id="confirmation-action">Confirmer</button>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+                <h2 class="text-xl font-bold">NexCore</h2>
+            </div>
+            <button class="md:hidden text-gray-600 dark:text-gray-300" id="sidebar-toggle">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="flex flex-col flex-grow p-4 overflow-y-auto">
+            <button class="sidebar-button text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700" onclick="showConfirmation('Nouvelle conversation', 'Voulez-vous démarrer une nouvelle conversation ? Cela effacera la conversation actuelle.', newConversation)">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Nouvelle conversation</span>
+            </button>
+            <button class="sidebar-button text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700" onclick="showConfirmation('Effacer l\'historique', 'Voulez-vous vraiment effacer tout l\'historique des conversations ?', clearChatHistory)">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4"/></svg>
+                <span>Effacer l'historique</span>
+            </button>
+            <div class="mt-6">
+                <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Historique</h3>
+                <ul id="conversation-history" class="mt-2 space-y-2"></ul>
+            </div>
+            <div class="mt-auto pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex items-center space-x-2 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-medium">U</div>
+                    <span class="font-medium">Utilisateur</span>
+                </div>
+                <button class="sidebar-button text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" onclick="showConfirmation('Déconnexion', 'Voulez-vous vraiment vous déconnecter ?', logout)">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main md:ml-64 flex flex-col h-screen">
+        <div class="header flex items-center justify-between p-4 bg-white dark:bg-gray-800 shadow-md">
+            <button class="md:hidden text-gray-600 dark:text-gray-300" id="sidebar-open">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="flex items-center space-x-2">
+                <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+                <span class="text-lg font-semibold">NexCore Chat</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleTheme()" aria-label="Basculer le thème" class="text-gray-600 dark:text-gray-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-8 8V4a8 8 0 018 8z"/></svg>
+                </button>
+                <button onclick="openSettings()" aria-label="Paramètres" class="text-gray-600 dark:text-gray-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-area flex flex-col flex-grow p-4 overflow-y-auto relative" id="chat-area">
+            <div class="welcome-message text-center text-gray-500 dark:text-gray-400 animate-fade-in">
+                Bienvenue sur NexCore ! Posez-moi une question pour commencer.
+            </div>
+            <button class="scroll-to-bottom hidden" onclick="scrollToBottom()" aria-label="Défiler vers le bas">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </button>
+        </div>
+
+        <div class="input-area flex p-4 bg-white dark:bg-gray-800 shadow-inner">
+            <input type="text" id="message-input" placeholder="Écris ta question ici..." autocomplete="off" class="flex-grow p-3 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Saisie de message">
+            <button onclick="sendMessage()" class="p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" aria-label="Envoyer le message">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center transition-opacity duration-300" id="settings-modal">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg w-full max-w-md transform transition-transform duration-300 scale-95" id="settings-modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold">Paramètres</h3>
+                <button onclick="closeSettings()" aria-label="Fermer les paramètres">
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium">Thème</label>
+                    <select id="theme-select" class="w-full p-2 mt-1 bg-gray-100 dark:bg-gray-700 rounded">
+                        <option value="light">Clair</option>
+                        <option value="dark">Sombre</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Langue</label>
+                    <select id="language-select" class="w-full p-2 mt-1 bg-gray-100 dark:bg-gray-700 rounded">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Couleur des bulles de chat (Utilisateur)</label>
+                    <input type="color" id="user-bubble-color" value="#3b82f6" class="w-full h-10 mt-1 rounded">
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-html.min.js"></script>
+    <script>
+        // Load saved settings
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLanguage = localStorage.getItem('language') || 'fr';
+            const savedBubbleColor = localStorage.getItem('userBubbleColor') || '#3b82f6';
+
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            document.getElementById('theme-select').value = savedTheme;
+            document.getElementById('language-select').value = savedLanguage;
+            document.getElementById('user-bubble-color').value = savedBubbleColor;
+            updateBubbleColors(savedBubbleColor);
+        });
+
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOpen = document.getElementById('sidebar-open');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+
+        sidebarOpen.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            document.getElementById('theme-select').value = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        // Update chat bubble colors
+        function updateBubbleColors(color) {
+            const styleSheet = document.styleSheets[document.styleSheets.length - 1];
+            const rules = styleSheet.cssRules || styleSheet.rules;
+            for (let rule of rules) {
+                if (rule.selectorText === '.chat-bubble.user') {
+                    rule.style.backgroundColor = color;
+                    break;
+                }
+            }
+        }
+
+        // Settings modal
+        function openSettings() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+            document.getElementById('settings-modal-content').classList.remove('scale-95');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.add('hidden');
+            document.getElementById('settings-modal-content').classList.add('scale-95');
+        }
+
+        function saveSettings() {
+            const theme = document.getElementById('theme-select').value;
+            const language = document.getElementById('language-select').value;
+            const userBubbleColor = document.getElementById('user-bubble-color').value;
+
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            localStorage.setItem('theme', theme);
+            localStorage.setItem('language', language);
+            localStorage.setItem('userBubbleColor', userBubbleColor);
+            updateBubbleColors(userBubbleColor);
+
+            closeSettings();
+        }
+
+        // Confirmation modal
+        function showConfirmation(title, message, action) {
+            const modal = document.getElementById('confirmation-modal');
+            document.getElementById('confirmation-title').textContent = title;
+            document.getElementById('confirmation-message').textContent = message;
+            const confirmButton = document.getElementById('confirmation-action');
+            confirmButton.onclick = () => {
+                action();
+                closeConfirmation();
+            };
+            modal.style.display = 'flex';
+        }
+
+        function closeConfirmation() {
+            document.getElementById('confirmation-modal').style.display = 'none';
+        }
+
+        // New conversation
+        function newConversation() {
+            const chatArea = document.getElementById('chat-area');
+            chatArea.innerHTML = `
+                <div class="welcome-message text-center text-gray-500 dark:text-gray-400 animate">
+                    Bienvenue sur NexCore ! Posez-moi une question pour commencer.
+                </div>
+            `;
+            document.getElementById('conversation-history').innerHTML = '';
+            scrollToBottom();
+        }
+
+        // Clear chat history
+        function clearChatHistory() {
+            newConversation();
+            localStorage.removeItem('conversationHistory');
+        }
+
+        // Scroll to bottom
+        function scrollToBottom() {
+            const chatArea = document.getElementById('chat-area');
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // Show/hide scroll-to-bottom button
+        const chatArea = document.getElementById('chat-area');
+        const scrollButton = document.querySelector('.scroll-to-bottom');
+        chatArea.addEventListener('scroll', () => {
+            if (chatArea.scrollTop + chatArea.clientHeight < chatArea.scrollHeight - 50) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+
+        // Show/hide loader
+        function showLoader() {
+            document.getElementById('loader').style.display = 'flex';
+        }
+        function hideLoader() {
+            document.getElementById('loader').style.display = 'none';
+        }
+
+        // Send message with code rendering
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatArea = document.getElementById('chat-area');
+            const welcomeMessage = document.querySelector('.welcome-message');
+            if (welcomeMessage) welcomeMessage.classList.add('hidden');
+
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const messageId = `msg-${Date.now()}`;
+
+            // User message with actions
+            const userBubble = document.createElement('div');
+            userBubble.className = 'chat-bubble user';
+            userBubble.setAttribute('data-message-id', messageId);
+            userBubble.innerHTML = `
+                <div class="flex items-start space-x-2">
+                    <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs">U</div>
+                    <div>
+                        <span class="message-content">${message}</span>
+                        <span class="timestamp flex items-center space-x-1">
+                            <span>${timestamp}</span>
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+                        </span>
+                        <div class="message-actions">
+                            <button onclick="copyMessage('${messageId}')" title="Copier">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            </button>
+                            <button onclick="editMessage('${messageId}')" title="Modifier">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 012.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatArea.appendChild(userBubble);
+            scrollToBottom();
+
+            input.value = '';
+            input.disabled = true;
+
+            showLoader();
+            try {
+                const response = await fetch('/api/chat/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    },
+                    body: JSON.stringify({ prompt: message })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP : ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                if (data.error) {
+                    let errorMessage = data.error;
+                    if (errorMessage.includes('OpenRouter est temporairement indisponible')) {
+                        errorMessage = 'Le service d\'IA est temporairement indisponible. Veuillez réessayer plus tard.';
+                    } else if (errorMessage.includes('Clé API invalide')) {
+                        errorMessage = 'Problème avec la clé API. Contactez l\'administrateur.';
+                    } else if (errorMessage.includes('Limite de requêtes dépassée')) {
+                        errorMessage = 'Vous avez atteint la limite de requêtes. Veuillez réessayer plus tard.';
+                    }
+                    throw new Error(errorMessage);
+                }
+
+                let botMessage = data.response || 'Aucune réponse reçue';
+
+                // Detect and format code blocks
+                const codeRegex = /```(\w+)?\n([\s\S]*?)```/g;
+                let messageParts = [];
+                let lastIndex = 0;
+
+                botMessage.replace(codeRegex, (match, language, code, index) => {
+                    if (index > lastIndex) {
+                        messageParts.push({ type: 'text', content: botMessage.slice(lastIndex, index) });
+                    }
+                    messageParts.push({ type: 'code', language: language || 'text', content: code });
+                    lastIndex = index + match.length;
+                    return '';
+                });
+
+                if (lastIndex < botMessage.length) {
+                    messageParts.push({ type: 'text', content: botMessage.slice(lastIndex) });
+                }
+
+                if (messageParts.length === 0) {
+                    messageParts.push({ type: 'text', content: botMessage });
+                }
+
+                // Bot response
+                const botBubble = document.createElement('div');
+                botBubble.className = 'chat-bubble bot';
+                botBubble.setAttribute('data-message-id', `bot-${messageId}`);
+                let botContent = `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-6 h-6 bg-gray-500 rounded-full flex items-center justify-center text-white text-xs">N</div>
+                        <div>
+                `;
+
+                // Render each part
+                messageParts.forEach(part => {
+                    if (part.type === 'text') {
+                        botContent += `<span class="message-content">${part.content}</span>`;
+                    } else {
+                        botContent += `
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-language">${part.language}</span>
+                                    <button class="copy-code-btn" onclick="copyCode(this)">Copier</button>
+                                </div>
+                                <pre><code class="language-${part.language}">${part.content}</code></pre>
+                            </div>
+                        `;
+                    }
+                });
+
+                botContent += `
+                            <span class="timestamp">${timestamp}</span>
+                            <div class="response-actions">
+                                <button onclick="copyResponse('bot-${messageId}')">Copier</button>
+                                <button onclick="downloadResponseAsPDF('bot-${messageId}')">Télécharger PDF</button>
+                                <button onclick="shareResponse('bot-${messageId}')">Partager</button>
+                            </div>
+                            <div class="message-actions">
+                                <button onclick="copyMessage('bot-${messageId}')" title="Copier">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                botBubble.innerHTML = botContent;
+                chatArea.appendChild(botBubble);
+
+                // Highlight code
+                Prism.highlightAllUnder(botBubble);
+
+                // Update conversation history
+                const historyList = document.getElementById('conversation-history');
+                const historyItem = document.createElement('li');
+                historyItem.className = 'p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded cursor-pointer';
+                historyItem.textContent = message.substring(0, 30) + (message.length > 30 ? '...' : '');
+                historyList.prepend(historyItem);
+
+                // Save to localStorage
+                const history = JSON.parse(localStorage.getItem('conversationHistory') || '[]');
+                history.unshift({ user: message, bot: botMessage, timestamp });
+                localStorage.setItem('conversationHistory', JSON.stringify(history));
+            } catch (error) {
+                const errorBubble = document.createElement('div');
+                errorBubble.className = 'error-message';
+                errorBubble.textContent = error.message;
+                chatArea.appendChild(errorBubble);
+            } finally {
+                hideLoader();
+                input.disabled = false;
+                scrollToBottom();
+            }
+        }
+
+        // Copy message to clipboard
+        function copyMessage(messageId) {
+            const bubble = document.querySelector(`[data-message-id="${messageId}"] .message-content`);
+            if (!bubble) return;
+            const text = bubble.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Message copié dans le presse-papiers !');
+            });
+        }
+
+        // Copy code block
+        function copyCode(button) {
+            const code = button.closest('.code-container').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copié !';
+                setTimeout(() => button.textContent = 'Copier', 2500);
+            });
+        }
+
+        // Copy entire response
+        function copyResponse(messageId) {
+            const bubble = document.querySelector(`[data-message-id="${messageId}"]`);
+            const textParts = bubble.querySelectorAll('.message-content');
+            const codeParts = bubble.querySelectorAll('code');
+            let content = '';
+            textParts.forEach(part => content += part.textContent + '\n\n');
+            codeParts.forEach(part => content += part.textContent + '\n\n');
+            navigator.clipboard.writeText(content.trim()).then(() => {
+                alert('Réponse copiée !');
+            });
+        }
+
+        // Download response as PDF
+        function downloadResponseAsPDF(messageId) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const bubble = document.querySelector(`[data-message-id="${messageId}"]`);
+            const textParts = bubble.querySelectorAll('.message-content');
+            const codeParts = bubble.querySelectorAll('code');
+            let y = 10;
+
+            doc.setFontSize(12);
+            doc.text('Réponse de NexCore', 10, y);
+            y += 10;
+
+            textParts.forEach(part => {
+                const lines = doc.splitTextToSize(part.textContent, 190);
+                lines.forEach(line => {
+                    if (y > 280) {
+                        doc.addPage();
+                        y = 10;
+                    }
+                    doc.text(line, 10, y);
+                    y += 7;
+                });
+                y += 5;
+            });
+
+            codeParts.forEach(part => {
+                doc.setFont('Courier');
+                const lines = doc.splitTextToSize(part.textContent, 190);
+                lines.forEach(line => {
+                    if (y > 280) {
+                        doc.addPage();
+                        y = 10;
+                    }
+                    doc.text(line, 10, y);
+                    y += 7;
+                });
+                doc.setFont('Helvetica');
+                y += 5;
+            });
+
+            doc.save(`nexcore-response-${messageId}.pdf`);
+        }
+
+        // Share response (placeholder)
+        function shareResponse(messageId) {
+            alert('Fonction de partage à implémenter (par exemple, via email ou réseaux sociaux).');
+        }
+
+        // Edit message
+        function editMessage(messageId) {
+            const bubble = document.querySelector(`[data-message-id="${messageId}"] .message-content`);
+            const originalMessage = bubble.textContent;
+            const newMessage = prompt('Modifier le message :', originalMessage);
+            if (newMessage && newMessage !== originalMessage) {
+                bubble.textContent = newMessage;
+                const input = document.getElementById('message-input');
+                input.value = newMessage;
+                sendMessage();
+            }
+        }
+
+        // Handle Enter key for sending message
+        document.getElementById('message-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Logout (placeholder)
+        function logout() {
+            alert('Déconnexion effectuée.');
+            // Implement actual logout logic (e.g., redirect to logout endpoint)
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Politique de confidentialité de NexCore AI - Découvrez comment nous protégeons vos données personnelles.">
+    <meta name="keywords" content="NexCore AI, confidentialité, protection des données, vie privée">
+    <meta name="author" content="NexCore AI">
+    <meta property="og:title" content="Politique de Confidentialité NexCore AI">
+    <meta property="og:description" content="Apprenez comment NexCore AI collecte, utilise et protège vos données personnelles.">
+    <meta property="og:type" content="website">
+    <title>Politique de Confidentialité NexCore AI</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007bff'%3E%3Cpath d='M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .sidebar {
+            position: sticky;
+            top: 4rem;
+            height: calc(100vh - 4rem);
+            overflow-y: auto;
+            border-right: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+        .sidebar a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #4b5563;
+            transition: color 0.2s;
+        }
+        .sidebar a:hover {
+            color: #2563eb;
+        }
+        .sidebar .active {
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 900px;
+        }
+        pre {
+            background: #1f2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        code {
+            font-family: 'Fira Code', monospace;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .dark .sidebar {
+            border-right-color: #374151;
+        }
+        .dark .sidebar a {
+            color: #d1d5db;
+        }
+        .dark .sidebar a:hover, .dark .sidebar .active {
+            color: #60a5fa;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 glassmorphism shadow-sm">
+        <nav class="container mx-auto flex justify-between items-center p-4">
+            <div class="flex items-center space-x-3">
+                <svg class="w-10 h-10 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+                <span class="text-2xl font-bold">NexCore AI</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="{% url 'home' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Accueil</a>
+                <a href="{% url 'home' %}#features" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Fonctionnalités</a>
+                <a href="{% url 'home' %}#usecases" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Cas d'Utilisation</a>
+                <a href="{% url 'home' %}#pricing" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Tarifs</a>
+                <a href="{% url 'blog' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Blog</a>
+                <a href="{% url 'documentation' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Documentation</a>
+                <button onclick="toggleTheme()" aria-label="Basculer le thème" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 12a8 8 0 01-8 8V4a8 8 0 018 8z"/>
+                    </svg>
+                </button>
+                <a href="{% url 'chat' %}" class="cta-button px-6 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700">Commencer</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto flex flex-col md:flex-row mt-8">
+        <!-- Sidebar -->
+        <aside class="sidebar w-full md:w-72 bg-white dark:bg-gray-900">
+            <nav>
+                <h3 class="text-lg font-semibold mb-4">Pages Légales</h3>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'privacy' %}" class="active">Politique de Confidentialité</a></li>
+                    <li><a href="{% url 'terms' %}">Conditions d'Utilisation</a></li>
+                    <li><a href="{% url 'cookies' %}">Politique des Cookies</a></li>
+                    <li><a href="{% url 'gdpr' %}">Conformité RGPD</a></li>
+                    <li><a href="{% url 'documentation' %}">Documentation</a></li>
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="{% url 'webinars' %}">Webinaires</a></li>
+                    <li><a href="{% url 'help-center' %}">Centre d'Aide</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Privacy Content -->
+        <main class="main-content">
+            <h1 class="text-4xl font-bold mb-8 fade-in">Politique de Confidentialité NexCore AI</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 fade-in">
+                Chez NexCore AI, nous nous engageons à protéger vos données personnelles et à garantir la transparence dans leur collecte, leur utilisation et leur stockage. Cette politique explique comment nous traitons vos informations.
+            </p>
+
+            <section id="data-collection" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Collecte des Données</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Nous collectons les données suivantes lorsque vous utilisez nos services :
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                    <li><strong>Données personnelles</strong> : Nom, adresse e-mail, numéro de téléphone (si fourni).</li>
+                    <li><strong>Données d'utilisation</strong> : Informations sur vos interactions avec notre plateforme (pages visitées, requêtes API).</li>
+                    <li><strong>Données techniques</strong> : Adresse IP, type de navigateur, appareil utilisé.</li>
+                </ul>
+            </section>
+
+            <section id="data-usage" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Utilisation des Données</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Vos données sont utilisées pour :
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                    <li>Fournir et améliorer nos services d'IA conversationnelle.</li>
+                    <li>Personnaliser votre expérience utilisateur.</li>
+                    <li>Analyser les performances et l'utilisation de la plateforme.</li>
+                    <li>Communiquer avec vous (support, mises à jour).</li>
+                </ul>
+            </section>
+
+            <section id="data-sharing" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Partage des Données</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf :
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                    <li>Avec votre consentement explicite.</li>
+                    <li>Pour se conformer aux obligations légales.</li>
+                    <li>Avec des prestataires de services (par exemple, hébergement cloud) liés par des accords de confidentialité.</li>
+                </ul>
+            </section>
+
+            <section id="data-security" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Sécurité des Données</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Nous utilisons des mesures de sécurité robustes, telles que le chiffrement des données en transit et au repos, pour protéger vos informations.
+                </p>
+                <pre><code class="language-bash"># Exemple de chiffrement des requêtes API
+curl -X POST https://api.nexcore.ai/v1/chat \
+-H "Authorization: Bearer your_api_key" \
+-H "Content-Type: application/json" \
+--ssl-reqd \
+-d '{"prompt": "Bonjour"}'
+</code></pre>
+            </section>
+
+            <section id="user-rights" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Vos Droits</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Vous avez le droit de :
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                    <li>Accéder à vos données personnelles.</li>
+                    <li>Demander la correction ou la suppression de vos données.</li>
+                    <li>Retirer votre consentement au traitement des données.</li>
+                </ul>
+                <p class="text-gray-600 dark:text-gray-300 mt-4">
+                    Pour exercer ces droits, contactez-nous à <a href="mailto:lionesspretty7@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline">lionesspretty7@gmail.com</a>.
+                </p>
+            </section>
+
+            <section id="contact" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Contact</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Pour toute question concernant cette politique, contactez-nous :
+                </p>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li><strong>Email :</strong> <a href="mailto:lionesspretty7@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline">lionesspretty7@gmail.com</a></li>
+                    <li><strong>WhatsApp :</strong> <a href="https://wa.me/+22891596788" class="text-blue-600 dark:text-blue-400 hover:underline">+228 91596788</a></li>
+                    <li><strong>Téléphone :</strong> <a href="tel:+22891596788" class="text-blue-600 dark:text-blue-400 hover:underline">+228 91596788</a></li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                        <span class="text-xl font-bold">NexCore AI</span>
+                    </div>
+                    <p class="text-sm">Redéfinir l’avenir avec une IA conversationnelle innovante.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Produit</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}#features" class="hover:text-blue-400">Fonctionnalités</a></li>
+                        <li><a href="{% url 'home' %}#pricing" class="hover:text-blue-400">Tarifs</a></li>
+                        <li><a href="{% url 'chat' %}" class="hover:text-blue-400">Commencer</a></li>
+                        <li><a href="{% url 'documentation' %}" class="hover:text-blue-400">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Ressources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'blog' %}" class="hover:text-blue-400">Blog</a></li>
+                        <li><a href="{% url 'documentation' %}" class="hover:text-blue-400">Documentation</a></li>
+                        <li><a href="{% url 'help-center' %}" class="hover:text-blue-400">Centre d'Aide</a></li>
+                        <li><a href="{% url 'faq' %}" class="hover:text-blue-400">FAQ</a></li>
+                        <li><a href="{% url 'webinars' %}" class="hover:text-blue-400">Webinaires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://wa.me/+22891596788" class="hover:text-blue-400">WhatsApp: +228 91596788</a></li>
+                        <li><a href="tel:+22891596788" class="hover:text-blue-400">Tél: +228 91596788</a></li>
+                        <li><a href="mailto:lionesspretty7@gmail.com" class="hover:text-blue-400">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-sm">
+                <p>© 2025 NexCore AI. Tous droits réservés.</p>
+                <div class="mt-2">
+                    <a href="{% url 'privacy' %}" class="hover:text-blue-400 mx-2">Politique de confidentialité</a>
+                    <a href="{% url 'terms' %}" class="hover:text-blue-400 mx-2">Conditions d'utilisation</a>
+                    <a href="{% url 'cookies' %}" class="hover:text-blue-400 mx-2">Cookies</a>
+                    <a href="{% url 'gdpr' %}" class="hover:text-blue-400 mx-2">RGPD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            hljs.highlightAll();
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,852 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentation complète de NexCore AI - Guide ultime pour utiliser, intégrer et optimiser notre intelligence artificielle conversationnelle.">
+    <meta name="keywords" content="NexCore AI, documentation, IA conversationnelle, API, guide, intégration, tutoriels">
+    <meta name="author" content="NexCore AI">
+    <meta property="og:title" content="Documentation NexCore AI">
+    <meta property="og:description" content="Explorez la documentation complète de NexCore AI pour maîtriser notre IA conversationnelle et ses intégrations.">
+    <meta property="og:type" content="website">
+    <title>Documentation NexCore AI</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007bff'%3E%3Cpath d='M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .sidebar {
+            position: sticky;
+            top: 4rem;
+            height: calc(100vh - 4rem);
+            overflow-y: auto;
+            border-right: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+        .sidebar a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #4b5563;
+            transition: color 0.2s;
+        }
+        .sidebar a:hover {
+            color: #2563eb;
+        }
+        .sidebar .nested {
+            margin-left: 1rem;
+            font-size: 0.9rem;
+        }
+        .sidebar .active {
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 900px;
+        }
+        pre {
+            background: #1f2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        code {
+            font-family: 'Fira Code', monospace;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .search-input {
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .toc a {
+            color: #4b5563;
+            transition: color 0.2s;
+        }
+        .toc a:hover {
+            color: #2563eb;
+        }
+        .dark .sidebar {
+            border-right-color: #374151;
+        }
+        .dark .sidebar a {
+            color: #d1d5db;
+        }
+        .dark .sidebar a:hover, .dark .sidebar .active {
+            color: #60a5fa;
+        }
+        .dark .toc a {
+            color: #d1d5db;
+        }
+        .dark .toc a:hover {
+            color: #60a5fa;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .accordion-header {
+            cursor: pointer;
+            padding: 1rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: background 0.2s;
+        }
+        .accordion-header:hover {
+            background: #e5e7eb;
+        }
+        .accordion-content {
+            display: none;
+            padding: 1rem;
+        }
+        .accordion-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 glassmorphism shadow-sm">
+        <nav class="container mx-auto flex justify-between items-center p-4">
+            <div class="flex items-center space-x-3">
+                <svg class="w-10 h-10 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+                <span class="text-2xl font-bold">NexCore AI</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="{% url 'home' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Accueil</a>
+                <a href="{% url 'home' %}#features" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Fonctionnalités</a>
+                <a href="{% url 'home' %}#usecases" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Cas d'Utilisation</a>
+                <a href="{% url 'home' %}#pricing" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Tarifs</a>
+                <a href="{% url 'blog' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">Blog</a>
+                <a href="{% url 'documentation' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 font-bold">Documentation</a>
+                <button onclick="toggleTheme()" aria-label="Basculer le thème" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 12a8 8 0 01-8 8V4a8 8 0 018 8z"/>
+                    </svg>
+                </button>
+                <a href="{% url 'chat' %}" class="cta-button px-6 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700">Commencer</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto flex flex-col md:flex-row mt-8">
+        <!-- Sidebar -->
+        <aside class="sidebar w-full md:w-72 bg-white dark:bg-gray-900">
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-4">Rechercher</h3>
+                <input type="text" id="searchInput" placeholder="Rechercher dans la documentation..." class="search-input w-full px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none">
+            </div>
+            <nav>
+                <h3 class="text-lg font-semibold mb-4">Documentation</h3>
+                <ul class="space-y-2">
+                    <li><a href="#introduction" class="active">Introduction</a></li>
+                    <li>
+                        <a href="#getting-started">Démarrage</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#installation">Installation</a></li>
+                            <li><a href="#configuration">Configuration</a></li>
+                            <li><a href="#quick-start">Démarrage Rapide</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#features">Fonctionnalités</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#contextual-responses">Réponses Contextuelles</a></li>
+                            <li><a href="#multilingual">Support Multilingue</a></li>
+                            <li><a href="#performance">Performance</a></li>
+                            <li><a href="#interface">Interface Utilisateur</a></li>
+                            <li><a href="#customization">Personnalisation</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#api-reference">Référence API</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#authentication">Authentification</a></li>
+                            <li><a href="#chat-endpoint">Endpoint Chat</a></li>
+                            <li><a href="#history-endpoint">Endpoint Historique</a></li>
+                            <li><a href="#analytics-endpoint">Endpoint Analytique</a></li>
+                            <li><a href="#webhooks">Webhooks</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#tutorials">Tutoriels</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#python-integration">Intégration Python</a></li>
+                            <li><a href="#javascript-integration">Intégration JavaScript</a></li>
+                            <li><a href="#webhook-setup">Configuration Webhook</a></li>
+                            <li><a href="#chatbot-ui">Créer une UI Chatbot</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#use-cases">Cas d'Utilisation</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#customer-support">Support Client</a></li>
+                            <li><a href="#ecommerce">E-commerce</a></li>
+                            <li><a href="#education">Éducation</a></li>
+                            <li><a href="#healthcare">Santé</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#troubleshooting">Dépannage</a>
+                        <ul class="nested space-y-1">
+                            <li><a href="#common-issues">Problèmes Communs</a></li>
+                            <li><a href="#error-codes">Codes d'Erreur</a></li>
+                            <li><a href="#debugging">Débogage</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="#glossary">Glossaire</a></li>
+                    <li><a href="{% url 'help-center' %}">Centre d'Aide</a></li>
+                    <li><a href="{% url 'webinars' %}">Webinaires</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Documentation Content -->
+        <main class="main-content">
+            <h1 class="text-4xl font-bold mb-8 fade-in">Documentation NexCore AI</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 fade-in">
+                Bienvenue dans la documentation officielle de NexCore AI, votre guide complet pour maîtriser notre intelligence artificielle conversationnelle. Explorez les sections ci-dessous pour découvrir comment intégrer, personnaliser et optimiser NexCore AI pour vos besoins spécifiques.
+            </p>
+
+            <!-- Table of Contents -->
+            <div class="toc bg-gray-50 dark:bg-gray-800 p-6 rounded-lg mb-8 fade-in">
+                <h2 class="text-xl font-semibold mb-4">Tableau des Matières</h2>
+                <ul class="space-y-2">
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#getting-started">Démarrage</a></li>
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#api-reference">Référence API</a></li>
+                    <li><a href="#tutorials">Tutoriels</a></li>
+                    <li><a href="#use-cases">Cas d'Utilisation</a></li>
+                    <li><a href="#troubleshooting">Dépannage</a></li>
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="#glossary">Glossaire</a></li>
+                    <li><a href="{% url 'help-center' %}">Centre d'Aide</a></li>
+                </ul>
+            </div>
+
+            <!-- Introduction -->
+            <section id="introduction" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Introduction</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    NexCore AI est une plateforme d'intelligence artificielle conversationnelle conçue pour fournir des réponses contextuelles, rapides et personnalisées. Que vous souhaitiez automatiser le support client, enrichir une application e-commerce ou créer une expérience éducative interactive, NexCore AI offre les outils nécessaires pour y parvenir.
+                </p>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Cette documentation couvre tout ce que vous devez savoir, des premières étapes d'installation aux intégrations avancées via notre API. Utilisez la barre latérale pour naviguer rapidement ou la recherche pour trouver des informations spécifiques.
+                </p>
+            </section>
+
+            <!-- Getting Started -->
+            <section id="getting-started" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Démarrage</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Commencez à utiliser NexCore AI en suivant ces étapes simples pour configurer et intégrer notre plateforme.
+                </p>
+                <div id="installation" class="mb-6">
+                    <h3 class="text-2xl font-medium mb-2">Installation</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Inscrivez-vous sur notre plateforme et obtenez vos identifiants API.
+                    </p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                        <li>Créez un compte sur <a href="{% url 'chat' %}" class="text-blue-600 dark:text-blue-400 hover:underline">NexCore AI</a>.</li>
+                        <li>Connectez-vous au tableau de bord et générez une clé API.</li>
+                        <li>Installez les bibliothèques nécessaires pour votre langage préféré.</li>
+                    </ol>
+                    <p class="text-gray-600 dark:text-gray-300 mt-4">Exemple d'installation avec Python :</p>
+                    <pre><code class="language-bash">pip install nexcore-ai</code></pre>
+                </div>
+                <div id="configuration" class="mb-6">
+                    <h3 class="text-2xl font-medium mb-2">Configuration</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Configurez votre environnement avec votre clé API.
+                    </p>
+                    <pre><code class="language-python">import nexcore_ai
+nexcore_ai.configure(api_key='your_api_key')</code></pre>
+                </div>
+                <div id="quick-start" class="mb-6">
+                    <h3 class="text-2xl font-medium mb-2">Démarrage Rapide</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Testez NexCore AI avec un exemple simple.
+                    </p>
+                    <pre><code class="language-python">from nexcore_ai import Chat
+chat = Chat()
+response = chat.send_message("Bonjour, comment ça va ?")
+print(response)</code></pre>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Fonctionnalités</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    NexCore AI offre une gamme de fonctionnalités puissantes pour divers besoins.
+                </p>
+                <div id="contextual-responses" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Réponses Contextuelles</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        L'IA maintient le contexte des conversations pour des réponses cohérentes.
+                    </p>
+                    <pre><code class="language-json">{
+  "conversation_id": "12345",
+  "message": "Quels sont les avantages de l'IA ?",
+  "context": ["Discussion sur l'IA moderne"]
+}</code></pre>
+                </div>
+                <div id="multilingual" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Support Multilingue</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Prise en charge de plus de 50 langues pour une communication globale.
+                    </p>
+                    <pre><code class="language-json">{
+  "prompt": "Hola, ¿cómo estás?",
+  "language": "es"
+}</code></pre>
+                </div>
+                <div id="performance" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Performance</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Réponses en temps réel avec une latence moyenne inférieure à 200 ms.
+                    </p>
+                </div>
+                <div id="interface" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Interface Utilisateur</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Interface intuitive avec options de personnalisation.
+                    </p>
+                </div>
+                <div id="customization" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Personnalisation</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Adaptez les réponses à votre marque avec des modèles personnalisés.
+                    </p>
+                    <pre><code class="language-json">{
+  "custom_model": "brand_specific",
+  "tone": "professional"
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api-reference" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Référence API</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Intégrez NexCore AI via notre API RESTful.
+                </p>
+                <div id="authentication" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Authentification</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Utilisez un jeton Bearer dans l'en-tête Authorization.
+                    </p>
+                    <pre><code class="language-http">GET /api/v1/chat HTTP/1.1
+Host: api.nexcore.ai
+Authorization: Bearer your_api_key</code></pre>
+                </div>
+                <div id="chat-endpoint" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Endpoint Chat</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Envoyez des messages et recevez des réponses.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Requête :</strong></p>
+                    <pre><code class="language-json">{
+  "prompt": "Quels sont les avantages de l'IA conversationnelle ?",
+  "max_tokens": 150,
+  "temperature": 0.7
+}</code></pre>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Réponse :</strong></p>
+                    <pre><code class="language-json">{
+  "response": "L'IA conversationnelle améliore l'efficacité du support client...",
+  "conversation_id": "12345",
+  "timestamp": "2025-06-24T13:00:00Z"
+}</code></pre>
+                </div>
+                <div id="history-endpoint" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Endpoint Historique</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Récupérez l'historique des conversations.
+                    </p>
+                    <pre><code class="language-http">GET /api/v1/history?conversation_id=12345 HTTP/1.1
+Host: api.nexcore.ai
+Authorization: Bearer your_api_key</code></pre>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Réponse :</strong></p>
+                    <pre><code class="language-json">{
+  "conversation_id": "12345",
+  "messages": [
+    {"role": "user", "content": "Bonjour", "timestamp": "2025-06-24T12:00:00Z"},
+    {"role": "assistant", "content": "Bonjour! Comment puis-je aider?", "timestamp": "2025-06-24T12:00:05Z"}
+  ]
+}</code></pre>
+                </div>
+                <div id="analytics-endpoint" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Endpoint Analytique</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Obtenez des statistiques sur l'utilisation de l'API.
+                    </p>
+                    <pre><code class="language-http">GET /api/v1/analytics?start_date=2025-01-01&end_date=2025-06-30 HTTP/1.1
+Host: api.nexcore.ai
+Authorization: Bearer your_api_key</code></pre>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Réponse :</strong></p>
+                    <pre><code class="language-json">{
+  "total_requests": 5000,
+  "average_response_time": "180ms",
+  "peak_usage": "2025-06-15T10:00:00Z",
+  "language_distribution": {
+    "fr": "60%",
+    "en": "25%",
+    "es": "15%"
+  }
+}</code></pre>
+                </div>
+                <div id="webhooks" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Webhooks</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Configurez des webhooks pour des notifications en temps réel.
+                    </p>
+                    <pre><code class="language-json">{
+  "webhook_url": "https://your-server.com/webhook",
+  "events": ["message_received", "conversation_ended"]
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Tutorials -->
+            <section id="tutorials" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Tutoriels</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Guides pratiques pour intégrer NexCore AI dans vos projets.
+                </p>
+                <div id="python-integration" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Intégration Python</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Créez une application Python simple avec NexCore AI.
+                    </p>
+                    <pre><code class="language-python">import nexcore_ai
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+nexcore_ai.configure(api_key="your_api_key")
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    data = request.get_json()
+    prompt = data.get('prompt')
+    chat = nexcore_ai.Chat()
+    response = chat.send_message(prompt)
+    return jsonify({'response': response})
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                </div>
+                <div id="javascript-integration" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Intégration JavaScript</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Intégrez NexCore AI dans une application web.
+                    </p>
+                    <pre><code class="language-javascript">const apiKey = 'your_api_key';
+const endpoint = 'https://api.nexcore.ai/api/v1/chat';
+
+async function sendMessage(prompt) {
+    const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ prompt, max_tokens: 100 })
+    });
+    return await response.json();
+}
+
+sendMessage('Bonjour !').then(res => console.log(res.response));</code></pre>
+                </div>
+                <div id="webhook-setup" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Configuration Webhook</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Configurez un serveur pour recevoir des webhooks.
+                    </p>
+                    <pre><code class="language-python">from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    data = request.get_json()
+    event = data.get('event')
+    if event == 'message_received':
+        print(f"Message: {data['message']}")
+    return jsonify({'status': 'success'})
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                </div>
+                <div id="chatbot-ui" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Créer une UI Chatbot</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Développez une interface utilisateur pour votre chatbot.
+                    </p>
+                    <pre><code class="language-html"><!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot NexCore AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4">
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+            <div id="chatWindow" class="h-96 overflow-y-scroll mb-4 p-4 bg-gray-50 rounded"></div>
+            <input type="text" id="messageInput" placeholder="Tapez votre message..." class="w-full p-2 border rounded">
+            <button onclick="sendMessage()" class="mt-2 bg-blue-600 text-white px-4 py-2 rounded">Envoyer</button>
+        </div>
+    </div>
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const chatWindow = document.getElementById('chatWindow');
+            const userMessage = input.value;
+            chatWindow.innerHTML += `<p><strong>Vous:</strong> ${userMessage}</p>`;
+            const response = await fetch('https://api.nexcore.ai/api/v1/chat', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer your_api_key',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ prompt: userMessage, max_tokens: 100 })
+            }).then(res => res.json());
+            chatWindow.innerHTML += `<p><strong>Bot:</strong> ${response.response}</p>`;
+            input.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    </script>
+</body>
+</html></code></pre>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section id="use-cases" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Cas d'Utilisation</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    NexCore AI s'applique à de nombreux secteurs pour améliorer l'efficacité et l'engagement.
+                </p>
+                <div id="customer-support" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Support Client</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Automatisez les réponses aux questions fréquentes.
+                    </p>
+                    <pre><code class="language-json">{
+  "prompt": "Comment réinitialiser mon mot de passe ?",
+  "response": "Visitez la page de connexion et cliquez sur 'Mot de passe oublié'."
+}</code></pre>
+                </div>
+                <div id="ecommerce" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">E-commerce</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Fournissez des recommandations personnalisées.
+                    </p>
+                    <pre><code class="language-json">{
+  "prompt": "Recommandez-moi un produit pour la randonnée",
+  "response": "Je suggère nos chaussures de randonnée imperméables."
+}</code></pre>
+                </div>
+                <div id="education" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Éducation</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Créez des tuteurs virtuels pour les étudiants.
+                    </p>
+                    <pre><code class="language-json">{
+  "prompt": "Expliquez la photosynthèse",
+  "response": "La photosynthèse convertit le CO2 et l'eau en glucose et oxygène."
+}</code></pre>
+                </div>
+                <div id="healthcare" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Santé</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Fournissez des informations médicales générales.
+                    </p>
+                    <pre><code class="language-json">{
+  "prompt": "Quels sont les symptômes du rhume ?",
+  "response": "Nez qui coule, éternuements, fatigue, légère fièvre."
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Dépannage</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Résolvez les problèmes courants avec ces guides.
+                </p>
+                <div id="common-issues" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Problèmes Communs</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        - <strong>Clé API invalide :</strong> Vérifiez votre clé API.<br>
+                        - <strong>Limite de taux dépassée :</strong> Réduisez la fréquence des requêtes.<br>
+                        - <strong>Erreur de connexion :</strong> Vérifiez l'accès à api.nexcore.ai.
+                    </p>
+                </div>
+                <div id="error-codes" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Codes d'Erreur</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        - <code>401 Unauthorized</code>: Clé API invalide.<br>
+                        - <code>429 Too Many Requests</code>: Limite de taux dépassée.<br>
+                        - <code>500 Internal Server Error</code>: Contactez le support.
+                    </p>
+                </div>
+                <div id="debugging" class="mb-6">
+                    <h3 class="text-xl font-medium mb-2">Débogage</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Activez les journaux pour capturer les erreurs.
+                    </p>
+                    <pre><code class="language-python">import nexcore_ai
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+nexcore_ai.configure(api_key='your_api_key')</code></pre>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">FAQ</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Réponses aux questions fréquentes.
+                </p>
+                <div class="space-y-4">
+                    <div class="accordion">
+                        <div class="accordion-header">Qu'est-ce que NexCore AI ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                NexCore AI est une IA conversationnelle pour des réponses rapides et contextuelles.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Comment obtenir une clé API ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Inscrivez-vous et générez une clé depuis votre tableau de bord.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Quelles langues sont prises en charge ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Plus de 50 langues, incluant français, anglais, espagnol.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Puis-je personnaliser les réponses ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Oui, via des modèles personnalisés et le paramètre de ton.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Que faire en cas d'erreur 429 ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Réduisez la fréquence des requêtes ou contactez le support.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Y a-t-il un plan gratuit ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Consultez <a href="{% url 'home' %}#pricing" class="text-blue-600 dark:text-blue-400 hover:underline">nos tarifs</a>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">Comment contacter le support ?</div>
+                        <div class="accordion-content">
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Email : <a href="mailto:lionesspretty7@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline">lionesspretty7@gmail.com</a> ou WhatsApp : <a href="https://wa.me/+23791596788" class="text-blue-600 dark:text-blue-400 hover:underline">+237 91596788</a>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Glossary -->
+            <section id="glossary" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Glossaire</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Définitions des termes clés.
+                </p>
+                <dl class="space-y-4">
+                    <dt class="font-semibold">API</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">Interface de programmation pour interagir avec NexCore AI.</dd>
+                    <dt class="font-semibold">Clé API</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">Identifiant unique pour authentifier les requêtes.</dd>
+                    <dt class="font-semibold">Conversation ID</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">Identifiant pour suivre une conversation.</dd>
+                    <dt class="font-semibold">Webhook</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">URL pour notifications en temps réel.</dd>
+                    <dt class="font-semibold">Max Tokens</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">Limite du nombre de mots dans une réponse.</dd>
+                    <dt class="font-semibold">Temperature</dt>
+                    <dd class="text-gray-600 dark:text-gray-300">Contrôle la créativité des réponses (0 = déterministe, 1 = créatif).</dd>
+                </dl>
+            </section>
+
+            <!-- Resources -->
+            <section id="resources" class="mb-12 fade-in">
+                <h2 class="text-3xl font-semibold mb-4">Ressources</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                    Ressources supplémentaires pour approfondir l'utilisation de NexCore AI.
+                </p>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'blog' %}" class="text-blue-600 dark:text-blue-400 hover:underline">Blog NexCore AI</a> - Articles et mises à jour.</li>
+                    <li><a href="{% url 'help-center' %}" class="text-blue-600 dark:text-blue-400 hover:underline">Centre d'Aide</a> - Support technique.</li>
+                    <li><a href="{% url 'faq' %}" class="text-blue-600 dark:text-blue-400 hover:underline">FAQ</a> - Questions fréquentes.</li>
+                    <li><a href="{% url 'webinars' %}" class="text-blue-600 dark:text-blue-400 hover:underline">Webinaires</a> - Sessions éducatives.</li>
+                    <li><a href="https://github.com/nexcore-ai" class="text-blue-600 dark:text-blue-400 hover:underline">GitHub</a> - Exemples de code et SDKs.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                        <span class="text-xl font-bold">NexCore AI</span>
+                    </div>
+                    <p class="text-sm">Redéfinir l’avenir avec une IA conversationnelle innovante.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.8v-7h-2.5v-2.8h2.5v-2c0-2.5 1.5-3.8 3.7-3.8 1 0 2 .2 2 .2v2.3h-1.4c-1.1 0-1.4 .7-1.4 1.4v1.8h2.8l-.4 2.8h-2.4v7c4.7-.7 8.4-4.8 8.4-9.7z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12s4.5 10 10 10c1.8 0 3.5-.5 5-1.3l3.3 3.3 1.4-1.4-3.3-3.3c.8-1.5 1.3-3.2 1.3-5zm-10 3.5c-2 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Produit</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}#features" class="hover:text-blue-400">Fonctionnalités</a></li>
+                        <li><a href="{% url 'home' %}#pricing" class="hover:text-blue-400">Tarifs</a></li>
+                        <li><a href="{% url 'chat' %}" class="hover:text-blue-400">Commencer</a></li>
+                        <li><a href="{% url 'documentation' %}" class="hover:text-blue-400">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Ressources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'blog' %}" class="hover:text-blue-400">Blog</a></li>
+                        <li><a href="{% url 'documentation' %}" class="hover:text-blue-400">Documentation</a></li>
+                        <li><a href="{% url 'help-center' %}" class="hover:text-blue-400">Centre d'Aide</a></li>
+                        <li><a href="{% url 'faq' %}" class="hover:text-blue-400">FAQ</a></li>
+                        <li><a href="{% url 'webinars' %}" class="hover:text-blue-400">Webinaires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://wa.me/+22891596788" class="hover:text-blue-400">WhatsApp: +228 91596788</a></li>
+                        <li><a href="tel:+22891596788" class="hover:text-blue-400">Tél: +228 91596788</a></li>
+                        <li><a href="mailto:lionesspretty7@gmail.com" class="hover:text-blue-400">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-sm">
+                <p>© 2025 NexCore AI. Tous droits réservés.</p>
+                <div class="mt-2">
+                    <a href="{% url 'privacy' %}" class="hover:text-blue-400 mx-2">Politique de confidentialité</a>
+                    <a href="{% url 'terms' %}" class="hover:text-blue-400 mx-2">Conditions d'utilisation</a>
+                    <a href="{% url 'cookies' %}" class="hover:text-blue-400 mx-2">Cookies</a>
+                    <a href="{% url 'gdpr' %}" class="hover:text-blue-400 mx-2">RGPD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize syntax highlighting
+            hljs.highlightAll();
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const sidebarLinks = document.querySelectorAll('.sidebar a');
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.toLowerCase();
+                sidebarLinks.forEach(link => {
+                    const text = link.textContent.toLowerCase();
+                    link.style.display = text.includes(query) ? '' : 'none';
+                });
+            });
+
+            // Accordion functionality
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    content.classList.toggle('active');
+                });
+            });
+        });
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog NexCore AI - Explorez des insights exclusifs, actualités et astuces sur l'intelligence artificielle conversationnelle.">
+    <title>NexCore AI - Blog</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007bff'%3E%3Cpath d='M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E">
+    <style>
+        /* Subtle gradient background for hero */
+        .hero-gradient {
+            background: linear-gradient(145deg, #1e3a8a, #4b6cb7, #182848);
+            animation: gradientFlow 15s ease infinite;
+            background-size: 300% 300%;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Enhanced particle effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            animation: float 12s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0.4; }
+            50% { opacity: 0.7; transform: translateY(-50vh) scale(1.2); }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+        /* Smooth fade-in animation */
+        .fade-in {
+            animation: fadeIn 1.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Elegant button hover effect */
+        .cta-button {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #ffffff;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+        .cta-button:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        /* Refined glassmorphism effect */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Footer positioning */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .main-content {
+            flex: 1;
+        }
+        /* Elegant card hover effect */
+        .blog-card, .sidebar-card {
+            transition: all 0.4s ease;
+            border-radius: 1rem;
+        }
+        .blog-card:hover, .sidebar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        /* Refined input styles */
+        .search-input, .newsletter-input {
+            transition: all 0.3s ease;
+            border-radius: 9999px;
+        }
+        .search-input:focus, .newsletter-input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+            outline: none;
+        }
+        /* Typography enhancements */
+        h1, h2, h3, h4 {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.2;
+        }
+        /* Subtle image placeholder animation */
+        .image-placeholder {
+            background: linear-gradient(90deg, #e5e7eb, #d1d5db, #e5e7eb);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-500">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-xl glassmorphism">
+        <nav class="container mx-auto flex justify-between items-center p-6">
+            <div class="flex items-center space-x-4">
+                <svg class="w-12 h-12 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+                <span class="text-3xl font-bold tracking-tight">NexCore AI</span>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition">Accueil</a>
+                <a href="{% url 'home' %}#features" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition">Fonctionnalités</a>
+                <a href="{% url 'home' %}#usecases" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition">Cas d'Utilisation</a>
+                <a href="{% url 'home' %}#pricing" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition">Tarifs</a>
+                <a href="{% url 'blog' %}" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition font-bold">Blog</a>
+                <button onclick="toggleTheme()" aria-label="Toggle theme" class="text-gray-600 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-8 8V4a8 8 0 018 8z"/></svg>
+                </button>
+                <a href="{% url 'chat' %}" class="cta-button px-8 py-3 bg-blue-500 text-white rounded-full font-semibold hover:bg-blue-600">Commencer</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-24 relative">
+        <div class="particles" id="particles"></div>
+        <div class="container mx-auto px-6 text-center fade-in relative z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">Blog NexCore AI</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8 font-light">
+                Plongez dans un univers d’innovation avec des insights exclusifs et les dernières tendances en IA conversationnelle.
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-24 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Blog Posts -->
+                <div class="md:col-span-2">
+                    <h2 class="text-4xl font-bold mb-12 fade-in">Articles Récents</h2>
+                    <div class="space-y-12">
+                        <!-- Blog Post 1 -->
+                        <div class="blog-card bg-gray-50 dark:bg-gray-700 p-8 rounded-2xl shadow-lg glassmorphism">
+                            <div class="w-full h-64 image-placeholder rounded-xl mb-6"></div>
+                            <h3 class="text-2xl font-semibold mb-4">L’IA Conversationnelle au Service des Entreprises</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6 font-light leading-relaxed">Explorez comment NexCore AI transforme les processus d’entreprise avec une automatisation intelligente et une productivité accrue.</p>
+                            <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline font-medium">Lire la Suite</a>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">23 Juin 2025</p>
+                        </div>
+                        <!-- Blog Post 2 -->
+                        <div class="blog-card bg-gray-50 dark:bg-gray-700 p-8 rounded-2xl shadow-lg glassmorphism">
+                            <div class="w-full h-64 image-placeholder rounded-xl mb-6"></div>
+                            <h3 class="text-2xl font-semibold mb-4">Avancées en Traitement du Langage Naturel</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6 font-light leading-relaxed">Découvrez les dernières percées en NLP et leur impact sur les interactions entre humains et IA.</p>
+                            <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline font-medium">Lire la Suite</a>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">20 Juin 2025</p>
+                        </div>
+                        <!-- Blog Post 3 -->
+                        <div class="blog-card bg-gray-50 dark:bg-gray-700 p-8 rounded-2xl shadow-lg glassmorphism">
+                            <div class="w-full h-64 image-placeholder rounded-xl mb-6"></div>
+                            <h3 class="text-2xl font-semibold mb-4">5 Astuces pour Optimiser NexCore AI</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6 font-light leading-relaxed">Des conseils pratiques pour exploiter pleinement les capacités de notre IA conversationnelle.</p>
+                            <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline font-medium">Lire la Suite</a>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">15 Juin 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sidebar -->
+                <div class="md:col-span-1">
+                    <!-- Search Bar -->
+                    <div class="sidebar-card bg-gray-50 dark:bg-gray-700 p-6 rounded-2xl shadow-lg glassmorphism mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Rechercher</h3>
+                        <div class="flex">
+                            <input type="text" placeholder="Rechercher un article..." class="search-input w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200 border border-gray-300 dark:border-gray-600">
+                            <button class="px-4 py-3 bg-blue-500 text-white rounded-r-full hover:bg-blue-600 transition">Rechercher</button>
+                        </div>
+                    </div>
+                    <!-- Categories -->
+                    <div class="sidebar-card bg-gray-50 dark:bg-gray-700 p-6 rounded-2xl shadow-lg glassmorphism mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Catégories</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">IA Conversationnelle</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Productivité</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Technologie</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Éducation</a></li>
+                        </ul>
+                    </div>
+                    <!-- Recent Posts -->
+                    <div class="sidebar-card bg-gray-50 dark:bg-gray-700 p-6 rounded-2xl shadow-lg glassmorphism">
+                        <h3 class="text-xl font-semibold mb-4">Articles Récents</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">L’IA Révolutionne les Entreprises</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Avancées en NLP</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">5 Astuces pour NexCore AI</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+                <!-- Company Info & Newsletter -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <svg class="w-10 h-10 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l8 4v8l-8 4-8-4v-8l8-4z"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                        <span class="text-2xl font-bold">NexCore AI</span>
+                    </div>
+                    <p class="text-sm mb-4 font-light">Redéfinir l’avenir avec une IA conversationnelle innovante.</p>
+                    <p class="text-sm font-semibold mb-2">Newsletter</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="newsletter-input w-full px-4 py-3 rounded-l-full bg-gray-800 text-gray-200 border border-gray-600">
+                        <button class="px-4 py-3 bg-blue-500 text-white rounded-r-full hover:bg-blue-600 transition">S'inscrire</button>
+                    </div>
+                    <div class="mt-6 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.8v-7h-2.5v-2.8h2.5v-2c0-2.5 1.5-3.8 3.7-3.8 1 0 2 .2 2 .2v2.3h-1.4c-1.1 0-1.4 .7-1.4 1.4v1.8h2.8l-.4 2.8h-2.4v7c4.7-.7 8.4-4.8 8.4-9.7z"/></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12s4.5 10 10 10c1.8 0 3.5-.5 5-1.3l3.3 3.3 1.4-1.4-3.3-3.3c.8-1.5 1.3-3.2 1.3-5zm-10 3.5c-2 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm5.3 7.3h-2.8c.2 1 .2 2.2 0 3.3h2.8c.3-1.1.3-2.2 0-3.3zm-4.7 0c.3 1 .3 2.2 0 3.3h2.2c.2-1 .2-2.2 0-3.3h-2.2zm-3.2 0c.2 1 .2 2.2 0 3.3h2.2c.3-1 .3-2.2 0-3.3h-2.2zm-4.7 0c.3 1 .3 2.2 0 3.3h2.8c-.2-1-.2-2.2 0-3.3H4.7z"/></svg></a>
+                    </div>
+                </div>
+                <!-- Product -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Produit</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'home' %}#features" class="hover:text-blue-400 transition">Fonctionnalités</a></li>
+                        <li><a href="{% url 'home' %}#pricing" class="hover:text-blue-400 transition">Tarifs</a></li>
+                        <li><a href="{% url 'chat' %}" class="hover:text-blue-400 transition">Commencer</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">API</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Intégrations</a></li>
+                    </ul>
+                </div>
+                <!-- Resources -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Ressources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'blog' %}" class="hover:text-blue-400 transition">Blog</a></li>
+                        <li><a href="{% url 'documentation' %}" class="hover:text-blue-400 transition">Documentation</a></li>
+                        <li><a href="{% url 'help-center' %}" class="hover:text-blue-400 transition">Centre d'Aide</a></li>
+                        <li><a href="{% url 'faq' %}" class="hover:text-blue-400 transition">FAQ</a></li>
+                        <li><a href="{% url 'webinars' %}" class="hover:text-blue-400 transition">Webinaires</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://wa.me/+22891596788" class="hover:text-blue-400 transition">WhatsApp: +228 91596788</a></li>
+                        <li><a href="tel:+22891596788" class="hover:text-blue-400 transition">Tél: +228 91596788</a></li>
+                        <li><a href="mailto:lionesspretty7@gmail.com" class="hover:text-blue-400 transition">Email: lionesspretty7@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/daven-banka" target="_blank" class="hover:text-blue-400 transition">LinkedIn: Daven BANKA</a></li>
+                    </ul>
+                </div>
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Légal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'privacy' %}" class="hover:text-blue-400 transition">Confidentialité</a></li>
+                        <li><a href="{% url 'terms' %}" class="hover:text-blue-400 transition">Conditions d'utilisation</a></li>
+                        <li><a href="{% url 'cookies' %}" class="hover:text-blue-400 transition">Politique des cookies</a></li>
+                        <li><a href="{% url 'gdpr' %}" class="hover:text-blue-400 transition">Conformité GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Additional Footer Content -->
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Mission -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Notre Mission</h4>
+                        <p class="text-sm font-light">NexCore AI s’engage à démocratiser l’intelligence artificielle avec des solutions innovantes pour accélérer la découverte humaine.</p>
+                    </div>
+                    <!-- Certifications -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Certifications</h4>
+                        <p class="text-sm font-light">Conforme aux normes ISO 27001 et GDPR pour une sécurité et une confidentialité optimales.</p>
+                    </div>
+                    <!-- Language Selector -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Langue</h4>
+                        <select class="bg-gray-800 text-gray-200 border border-gray-600 rounded-full px-4 py-2 focus:border-blue-500 transition">
+                            <option>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>Deutsch</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Copyright -->
+                <div class="mt-8 text-center text-sm">
+                    <p>© 2025 NexCore AI. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            initParticles();
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Enhanced particle effect
+        function initParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = `${Math.random() * 3 + 1}px`;
+                particle.style.height = particle.style.width;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                particle.style.animationDuration = `${Math.random() * 8 + 8}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
